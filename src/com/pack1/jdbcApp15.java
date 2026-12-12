@@ -76,19 +76,21 @@ public class jdbcApp15
 			pstmt2.setString(1, "101");
 			
 			ResultSet rs=pstmt2.executeQuery();
-			FileOutputStream fos=new FileOutputStream("/Users/sujit/frontend/public /images/FC 27.jpg");
+			
 			if(rs.next())
 			{
 				Blob b=rs.getBlob(1);
 				byte [] arr=b.getBytes(1, (int) b.length());
+				FileOutputStream fos=new FileOutputStream("/Users/sujit/frontend/public /images/FC 27.jpg");
 				fos.write(arr);
+				fos.close();
 				System.out.println("Pic data retrive from database");
 			}
 			else
 			{
 				System.out.println("Retrive failed");
 			}
-			fos.close();
+			con.close();
 		}
 		catch(Exception e)
 		{
@@ -132,15 +134,17 @@ public class jdbcApp15
 			ResultSet rs=pstmt4.executeQuery();
 			if(rs.next())
 			{
-				Clob b=rs.getClob(1);
-				Reader data=b.getCharacterStream();
-				BufferedReader br=new BufferedReader(data);
-				FileWriter fw = new FileWriter("/Users/sujit/new.txt");
+				Clob c=rs.getClob(1);
+				BufferedReader br=new BufferedReader(c.getCharacterStream());
+				FileWriter fw=new FileWriter("/Users/sujit/new_copy.txt",true);   // changed
+
 				String line;
 				while((line=br.readLine())!=null)
 				{
 					fw.write(line);
+					fw.write("\n");   // added
 				}
+
 				br.close();
 				fw.close();
 				System.out.println("Clob data retrive");
@@ -149,6 +153,7 @@ public class jdbcApp15
 			{
 				System.out.println("not retrive ");
 			}
+			con.close();
 		}
 		catch(Exception e)
 		{
